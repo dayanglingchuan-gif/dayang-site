@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dayang | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #15171c;
+      --panel2: #1c2028;
+      --text: #f5f7fb;
+      --muted: #aeb7c8;
+      --line: rgba(255,255,255,.08);
+      --accent: #8fb2ff;
+      --accent2: #bfe3ff;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(143,178,255,.18), transparent 30%),
+        radial-gradient(circle at top right, rgba(191,227,255,.12), transparent 25%),
+        var(--bg);
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(calc(100% - 32px), var(--max)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11,11,13,.75); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #09111b; font-weight: 900;
+    }
+    .nav-links { display: flex; gap: 18px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 72px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid var(--line); border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(0,0,0,.28);
+    }
+    .hero-main { padding: 40px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 12px; border-radius: 999px;
+      border: 1px solid rgba(143,178,255,.25);
+      background: rgba(143,178,255,.08); color: var(--accent2); font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      margin: 0 0 16px; line-height: 1.05; letter-spacing: -.03em;
+      font-size: clamp(34px, 5vw, 62px);
+    }
+    .lead { margin: 0 0 24px; color: var(--muted); font-size: 18px; max-width: 720px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 18px; border-radius: 14px; font-weight: 700;
+      border: 1px solid var(--line); transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #08111b; }
+    .btn-secondary { background: rgba(255,255,255,.03); }
+    .mini-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .mini-stat { padding: 16px; border-radius: 18px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+    .mini-stat strong { display: block; font-size: 22px; margin-bottom: 4px; }
+    .mini-stat span { color: var(--muted); font-size: 13px; }
+    .hero-side { padding: 26px; display: grid; gap: 16px; align-content: start; }
+    .profile-box {
+      display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 20px;
+      background: rgba(255,255,255,.03); border: 1px solid var(--line);
+    }
+    .avatar {
+      width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center;
+      background: linear-gradient(135deg, #fff, var(--accent)); color: #08111b; font-weight: 900; font-size: 26px;
+      flex-shrink: 0;
+    }
+    .muted { color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag {
+      padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.03); color: var(--muted); font-size: 13px;
+    }
+    .section { padding: 22px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 18px; }
+    .section-head h2 { margin: 0; font-size: clamp(26px, 3.5vw, 40px); letter-spacing: -.02em; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 640px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature-card, .project-card, .note-card, .timeline, .contact, .quote { padding: 24px; }
+    h3 { margin: 0 0 12px; font-size: 20px; }
+    .feature-card p, .project-card p, .note-card p { color: var(--muted); margin: 0 0 14px; }
+    .list { display: grid; gap: 10px; color: var(--muted); font-size: 14px; }
+    .list div::before { content: "• "; color: var(--accent2); }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .meta span {
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255,255,255,.03); color: var(--muted); font-size: 12px;
+    }
+    .project-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; font-size: 14px; font-weight: 700; }
+    .split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .timeline-item { padding-left: 20px; border-left: 1px solid var(--line); position: relative; margin-bottom: 18px; }
+    .timeline-item::before {
+      content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent2); left: -6px; top: 7px;
+      box-shadow: 0 0 0 6px rgba(191,227,255,.08);
+    }
+    .timeline-item strong { display: block; margin-bottom: 6px; }
+    .timeline-item span { color: var(--muted); font-size: 14px; }
+    .quote p { margin: 0 0 12px; font-size: clamp(20px, 2.8vw, 30px); line-height: 1.4; }
+    .contact a {
+      display: flex; justify-content: space-between; align-items: center; padding: 14px 16px;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.03); color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .contact a:hover { color: var(--text); }
+    footer { padding: 38px 0 58px; text-align: center; color: var(--muted); font-size: 14px; }
+    @media (max-width: 960px) {
+      .hero-grid, .grid-3, .split { grid-template-columns: 1fr; }
+      .mini-stats { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: start; }
+    }
+    @media (max-width: 720px) {
+      .nav-inner { flex-direction: column; gap: 12px; align-items: flex-start; }
+      .nav-links { flex-wrap: wrap; gap: 12px; }
+      .hero { padding-top: 44px; }
+      .hero-main, .hero-side, .feature-card, .project-card, .note-card, .timeline, .contact, .quote { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <div class="brand-mark">D</div>
+        <div>dayang</div>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#notes">Notes</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="card hero-main">
+          <div class="eyebrow">AI × 仕組み化 × Portfolio</div>
+          <h1>思考を整理して、<br>仕組みに落とす。</h1>
+          <p class="lead">
+            dayang（だやん）のポートフォリオ。<br>
+            AI活用、業務効率化、発信、学習の記録をまとめたシンプルなランディングページです。
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projects">制作実績を見る</a>
+            <a class="btn btn-secondary" href="#notes">noteを見る</a>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong>15分→30秒</strong>
+              <span>営業まとめの時短実績</span>
+            </div>
+            <div class="mini-stat">
+              <strong>AI活用</strong>
+              <span>現場で使える改善に集中</span>
+            </div>
+            <div class="mini-stat">
+              <strong>dayang</strong>
+              <span>思考整理と仕組み化の記録</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card hero-side">
+          <div class="profile-box">
+            <div class="avatar">D</div>
+            <div>
+              <strong>dayang</strong><br />
+              <span class="muted">AI × 仕組み化 / 思考整理 / 学習記録</span>
+            </div>
+          </div>
+          <div>
+            <h3>Keywords</h3>
+            <div class="tags">
+              <span class="tag">AI活用</span>
+              <span class="tag">業務効率化</span>
+              <span class="tag">営業改善</span>
+              <span class="tag">note運用</span>
+              <span class="tag">X発信</span>
+              <span class="tag">未経験エンジニア</span>
+            </div>
+          </div>
+          <div>
+            <h3>Message</h3>
+            <p class="muted">派手さより、現場で効く改善。小さな時短や整理を、積み上がる価値に変えていく。</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About</h2>
+          <p>営業現場で見つけた非効率や違和感を、AIと仕組みで改善していくための個人ポートフォリオです。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card feature-card">
+            <h3>AI活用</h3>
+            <p>業務の中で、実際に時間が浮く使い方を重視。</p>
+            <div class="list">
+              <div>要約・整理・下書き作成</div>
+              <div>定型業務の時短</div>
+              <div>実務で使えるテンプレ化</div>
+            </div>
+          </article>
+          <article class="card feature-card">
+            <h3>仕組み化</h3>
+            <p>属人化した作業を、再現しやすい流れに変える。</p>
+            <div class="list">
+              <div>営業まとめの型化</div>
+              <div>発信導線の整理</div>
+              <div>反復作業の効率改善</div>
+            </div>
+          </article>
+          <article class="card feature-card">
+            <h3>Learning</h3>
+            <p>未経験からエンジニアを目指しながら学習を継続。</p>
+            <div class="list">
+              <div>Ruby / Web基礎</div>
+              <div>AIを使いこなすための学び</div>
+              <div>最終目的からの逆算思考</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projects</h2>
+          <p>現場の課題から作った改善や発信の題材。実績が増えたらこのエリアに追記していけます。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card project-card">
+            <h3>営業まとめ高速化</h3>
+            <p>15分かかっていた営業のまとめを、AIで30秒レベルまで短縮。浮いた時間を次のアクションへ回せる形に。</p>
+            <div class="meta">
+              <span>AI活用</span><span>業務効率化</span><span>営業</span>
+            </div>
+            <div class="project-links">
+              <a href="#notes">関連note →</a>
+            </div>
+          </article>
+          <article class="card project-card">
+            <h3>X / note運用設計</h3>
+            <p>dayangブランドの設計、投稿文作成、プロフィール設計、導線整理をまとめて進行中。</p>
+            <div class="meta">
+              <span>発信</span><span>ブランディング</span><span>導線設計</span>
+            </div>
+            <div class="project-links">
+              <a href="#contact">相談する →</a>
+            </div>
+          </article>
+          <article class="card project-card">
+            <h3>学習ログの可視化</h3>
+            <p>未経験からエンジニアを目指す過程を、学習内容・気づき・実践に分けて発信するための基盤づくり。</p>
+            <div class="meta">
+              <span>学習記録</span><span>未経験エンジニア</span><span>継続</span>
+            </div>
+            <div class="project-links">
+              <a href="#journey">経緯を見る →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="notes">
+      <div class="container">
+        <div class="section-head">
+          <h2>Notes</h2>
+          <p>note記事の置き場所。リンク先は仮のままなので、あとで自分のnote URLに差し替えれば使えます。</p>
+        </div>
+        <div class="grid-3">
+          <article class="card note-card">
+            <h3>AIで営業のまとめを15分から30秒にした話</h3>
+            <p>時短そのものより、浮いた時間をどう使えるかに価値がある。そんな改善の記録。</p>
+            <div class="project-links">
+              <a href="#">noteを読む →</a>
+            </div>
+          </article>
+          <article class="card note-card">
+            <h3>AIを使ってもズレない力について</h3>
+            <p>便利な時代だからこそ必要になる、整理・判断・問いの立て方についてのメモ。</p>
+            <div class="project-links">
+              <a href="#">noteを読む →</a>
+            </div>
+          </article>
+          <article class="card note-card">
+            <h3>学習と発信のログ</h3>
+            <p>未経験からの学びを、後から振り返れるようにまとめていくためのカテゴリ。</p>
+            <div class="project-links">
+              <a href="#">noteを読む →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="journey">
+      <div class="container split">
+        <div class="card timeline">
+          <div class="section-head" style="margin-bottom:14px;">
+            <h2>Journey</h2>
+            <p>今までと、これから。</p>
+          </div>
+          <div class="timeline-item">
+            <strong>営業現場で課題を認識</strong>
+            <span>実務の中で、属人化や非効率な流れに強く反応するようになる。</span>
+          </div>
+          <div class="timeline-item">
+            <strong>AI活用で改善を実践</strong>
+            <span>営業まとめ、文章整理、発信下書きなどを高速化。</span>
+          </div>
+          <div class="timeline-item">
+            <strong>dayangとして発信開始</strong>
+            <span>Xとnoteを使って、改善や学習を外に残し始める。</span>
+          </div>
+          <div class="timeline-item">
+            <strong>未経験からエンジニアを目指す</strong>
+            <span>AIに依存せず活用できる側へ進むため、Web系学習を継続中。</span>
+          </div>
+        </div>
+        <div class="card quote">
+          <p>「小さい改善でも、積み上がるとちゃんと武器になる。」</p>
+          <small>dayang</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container split">
+        <div class="card contact">
+          <div class="section-head" style="margin-bottom:6px;">
+            <h2>Contact</h2>
+            <p>Xやnoteへの導線をここにまとめる想定です。</p>
+          </div>
+          <a href="#"><span>X / dayang</span><span>→</span></a>
+          <a href="#"><span>note / dayang</span><span>→</span></a>
+          <a href="#"><span>Mail / contact@example.com</span><span>→</span></a>
+        </div>
+        <div class="card quote">
+          <p>派手な成功より、再現できる前進を。</p>
+          <small>Portfolio landing page prototype</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© dayang Portfolio</div>
+  </footer>
+</body>
+</html>
